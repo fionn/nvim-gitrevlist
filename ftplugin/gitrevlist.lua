@@ -2,9 +2,6 @@ if vim.b.did_ftplugin == 1 then
     return
 end
 
-vim.opt_local.comments = ":#"
-vim.opt_local.commentstring = "# %s"
-
 ---@param args vim.api.keyset.create_user_command.command_args
 local function git_show(args)
     if not string.match(args.args, "^%x+$")
