@@ -11,7 +11,7 @@ local function git_show(args)
     end
 
     if vim.opt_local.syntax:get() == "gitrevlist" then
-        ---@type vim._inspector.Filter
+        ---@type vim.inspect_pos.Opts
         local filter = {
             extmarks = false,
             semantic_tokens = false,
