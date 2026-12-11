@@ -15,7 +15,8 @@ local function git_show(args)
         local filter = {
             extmarks = false,
             semantic_tokens = false,
-            syntax = true,treesitter = false
+            syntax = true,
+            treesitter = false
         }
         local _, syntax = next(vim.inspect_pos(nil, nil, nil, filter).syntax)
         if syntax and syntax.hl_group ~= "gitrevlistHash" then
