@@ -1,7 +1,3 @@
-if vim.b.did_ftplugin == 1 then
-    return
-end
-
 ---@param args vim.api.keyset.create_user_command.command_args
 local function git_show(args)
     if not string.match(args.args, "^%x+$")
@@ -64,9 +60,5 @@ vim.api.nvim_create_user_command(ex_command, git_show,
 vim.opt_local.keywordprg = ":" .. ex_command
 
 vim.b.undo_ftplugin = (vim.b.undo_ftplugin or "")
-    .. "\n setl comments<"
-    .. "\n setl commentstring<"
     .. "\n delcommand " .. ex_command
     .. "\n setl keywordprg<"
-
-vim.b.did_ftplugin = 1
